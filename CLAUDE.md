@@ -35,14 +35,15 @@ Project #3 Python 25:55. Python section uses a flat Hugging Face copy of the job
 - GCP project `berka-bank-de`, region **europe-west2** for everything.
 - GCS bucket `berka-bank-de-raw` holds the 8 Kaggle CSVs (semicolon-delimited).
 - BigQuery `berka_raw`: 8 **native** tables loaded, row counts verified.
-- dbt Core + dbt-bigquery in `.venv` (outer folder); dbt reported 1.13.0-b1 (a beta — suspect it if odd errors).
+- dbt Core 1.12.7 + dbt-bigquery 1.12.4 in `.venv` (outer folder). Was accidentally on beta 1.13.0b1; pinned to stable 2026-11-30.
   `requirements.txt` from pip freeze. Activate: `source .venv/bin/activate` (Anaconda `(base)` also active; `conda deactivate` if conflicts).
 - `~/.dbt/profiles.yml` (outside repo, by design): profile `berka_bank`, oauth, dataset `berka_staging`, location europe-west2.
   Also contains an unrelated `payments_recon` profile — leave it.
 - `macros/generate_schema_name.sql` overrides dbt so `+schema` names are used as-is (no `berka_staging_` prefix).
 - Git initialised at outer folder, pushed to GitHub. No licence yet (MIT planned later via GitHub UI).
-- **Two dbt engines installed.** dbt Core 1.x in `.venv` (`dbt` when the venv is active) and the dbt Fusion engine 2.0
-  at `~/.local/bin/dbt`, installed by the official **dbt VS Code extension (dbt Labs)**, which uses it for lineage, Preview
+- **Two dbt engines installed.** dbt Core 1.x in `.venv` (`dbt` when the venv is active) and the dbt Fusion engine 2.0.13
+  at `~/.local/bin/dbt` (update with `~/.local/bin/dbt system update`; `~/.local/bin` is on PATH via ~/.zshrc, so with the
+  venv inactive `dbt` means Fusion), installed by the official **dbt VS Code extension (dbt Labs)**, which uses it for lineage, Preview
   (Cmd+Enter in a .sql file) and formatting. Both parse the project cleanly. `dbt format` / `dbt lint` exist only in 2.0.
 - `.vscode/settings.json`: `dbt.dbtMajorVersion: v1` (hides some diagnostics), `dbt.formatOnSave`, `dbt.lintFixOnSave`.
 - `dbt/.sqlfluff`: templater dbt, dialect bigquery, all-lowercase keywords/functions — the style applied on save.
@@ -84,4 +85,24 @@ cluster by account_id. Raw layer stays exactly as loaded; all cleaning/renaming 
 - Dates are YYMMDD integers; `client.birth_number` encodes gender (women: month + 50).
 - `district` columns are A1–A16; A12/A15 **did** load as STRING (confirmed) due to a '?' placeholder — cast in staging.
 - Loan analysis: only use transactions dated before `loan.date` (avoid leakage).
+
+### Data profile findings (berka_raw, checked 2026-11-30)
+Answer-level numbers were deliberately NOT shared with Ricky; use them only to check his results.
+- Integrity is clean: all 8 PKs unique, 0 orphans on all 8 FKs, every YYMMDD date parses, loan `payments*duration = amount` for all loans.
+- `trans.type` has a **third value `VYBER`** (16,666 rows, all operation VYBER, cash withdrawal) not in the original docs — treat as debit.
+- Blanks were loaded as **empty strings, not NULL**: `operation` = '' on 183,114 rows (all are UROK interest credits);
+  `k_symbol` = '' 481,871, ' ' 53,433, NULL 10; `permanent_order.k_symbol` blank 1,379. `bank`/`account` empty on 782,812 rows (no partner).
+- **PARSE_DATE('%y%m%d') century trap:** %y maps 00–68 to 20xx, so 4,087 of 5,369 birth dates parse into the 2000s. Build the
+  date manually with 19xx. Birth years 1911–1987.
+- **Running balance (Q8):** `trans_id` is NOT chronological within a day. Ordered by (date, trans_id) only ~50% of rows chain;
+  on single-transaction days 98.7% match; a day-level check (prev close + net = close) matches ~94%. 14 rows have amount 0.
+- `amount` is always ≥ 0; sign comes from `type`. 288 accounts go negative at some point.
+- Account activity grows strongly 1993→1998 (accounts opened up to 1997-12), so raw volume trends are partly customer growth.
+- Loans: one per account max; durations 12/24/36/48/60 only; every loan has ≥102 days of account history before `loan.date`.
+  Defaults (B+D) are few, so size × duration cells get very small. Running loans (C/D) are not finished.
+- District: only district 69 (Jesenik) has '?' in A12 and A15; the 1996 columns A13/A16 are complete. 32 of 77 districts have
+  zero defaults → too sparse per district; aggregate to the 8 regions (A3) or use rates with care. Prague is a single district.
+- Cards: issued is text 'YYMMDD 00:00:00'; all cards belong to OWNER dispositions; junior cards go to clients born 1974–82.
+- Every client has exactly one account; accounts have exactly one OWNER and at most one DISPONENT.
+- Pension (DUCHOD) credits are all PRIJEM / PREVOD Z UCTU; **no pension account has a loan**.
 - BigQuery dataset names: underscores only. Keep bucket and datasets in the same region.
