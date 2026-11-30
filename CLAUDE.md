@@ -45,7 +45,7 @@ Project #3 Python 25:55. Python section uses a flat Hugging Face copy of the job
   at `~/.local/bin/dbt` (update with `~/.local/bin/dbt system update`; `~/.local/bin` is on PATH via ~/.zshrc, so with the
   venv inactive `dbt` means Fusion), installed by the official **dbt VS Code extension (dbt Labs)**, which uses it for lineage, Preview
   (Cmd+Enter in a .sql file) and formatting. Both parse the project cleanly. `dbt format` / `dbt lint` exist only in 2.0.
-- `.vscode/settings.json`: `dbt.dbtMajorVersion: v1` (hides some diagnostics), `dbt.formatOnSave`, `dbt.lintFixOnSave`.
+- `.vscode/settings.json`: `dbt.dbtMajorVersion: v1`, `dbt.formatOnSave`, `dbt.lintFixOnSave` (Ricky chose to keep these defaults).
 - `dbt/.sqlfluff`: templater dbt, dialect bigquery, all-lowercase keywords/functions — the style applied on save.
 - Inner dbt folder renamed from `berka_bank/` to `dbt/` (dbt project *name* is still `berka_bank`).
 
@@ -76,7 +76,9 @@ cluster by account_id. Raw layer stays exactly as loaded; all cleaning/renaming 
 ## Status / next step
 - Setup complete. **Next: watch Luke's SQL Ch1 (1:06 Setup & Basics)** and answer exploration questions Q1–Q3 in `analyses/`.
 - Done: `models/staging/_sources.yml` declares all 8 `berka_raw` tables with source and table-level descriptions (grain + raw quirks).
-- First model (around Luke's Ch2): `stg_berka__district`. Hold off on staging models until then.
+- Staging files exist for all 8 tables (`stg_berka__*.sql`, built as views in `berka_staging`) but contain ONLY
+  `select * from {{ source(...) }}`. **Ricky writes the structure, renames and cleaning himself by investigating** —
+  give hints and check his work; don't write rename/cleaning SQL or TODO hints into the models unless he asks.
 - Open learning questions posed to Ricky (unanswered): why keep raw untouched; seeds vs CASE WHEN for translations;
   why a bridge table beats a list column; could a MERGE'd mart be an external table.
 
