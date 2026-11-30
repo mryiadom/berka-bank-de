@@ -76,9 +76,16 @@ cluster by account_id. Raw layer stays exactly as loaded; all cleaning/renaming 
 ## Status / next step
 - Setup complete. **Next: watch Luke's SQL Ch1 (1:06 Setup & Basics)** and answer exploration questions Q1–Q3 in `analyses/`.
 - Done: `models/staging/_sources.yml` declares all 8 `berka_raw` tables with source and table-level descriptions (grain + raw quirks).
-- Staging files exist for all 8 tables (`stg_berka__*.sql`, built as views in `berka_staging`) but contain ONLY
-  `select * from {{ source(...) }}`. **Ricky writes the structure, renames and cleaning himself by investigating** —
-  give hints and check his work; don't write rename/cleaning SQL or TODO hints into the models unless he asks.
+- Done (2026-11-30, committed `61f399f`): all 8 staging models (`stg_berka__*.sql`, views in `berka_staging`) are cleaned
+  and renamed, using a `source` CTE → `renamed` CTE layout. All build. Ricky wrote most of the cleaning; at his request
+  Claude fixed `partner_account` (0 → NULL) in trans and wrote the district model.
+  **Default stays: Ricky writes SQL himself by investigating** — give hints and check his work; don't write
+  rename/cleaning SQL or TODO hints into models unless he asks.
+- Staging naming: snake_case English, keys `_id`, dates `_date`, same meaning = same name (`purpose_code` in both trans
+  and permanent_order). Czech codes are still untranslated (`*_code` columns); no signed amount yet.
+- **Next code step: dbt tests on staging** (unique, not_null, relationships, accepted_values) in a YAML file beside the models.
+- Optional tidy-ups not done: `safe.parse_date` still used in trans, card and client; `amount` in trans could be
+  `transaction_amount`; ST06 column-order lint warnings in loan, trans and district.
 - Open learning questions posed to Ricky (unanswered): why keep raw untouched; seeds vs CASE WHEN for translations;
   why a bridge table beats a list column; could a MERGE'd mart be an external table.
 
@@ -93,7 +100,8 @@ Answer-level numbers were deliberately NOT shared with Ricky; use them only to c
 - Integrity is clean: all 8 PKs unique, 0 orphans on all 8 FKs, every YYMMDD date parses, loan `payments*duration = amount` for all loans.
 - `trans.type` has a **third value `VYBER`** (16,666 rows, all operation VYBER, cash withdrawal) not in the original docs — treat as debit.
 - Blanks were loaded as **empty strings, not NULL**: `operation` = '' on 183,114 rows (all are UROK interest credits);
-  `k_symbol` = '' 481,871, ' ' 53,433, NULL 10; `permanent_order.k_symbol` blank 1,379. `bank`/`account` empty on 782,812 rows (no partner).
+  `k_symbol` = '' 481,871, ' ' 53,433, NULL 10; `permanent_order.k_symbol` blank 1,379. `bank` empty on 782,812 rows (no partner);
+  `account` is NULL on 760,931 of those and 0 on the other 21,881.
 - **PARSE_DATE('%y%m%d') century trap:** %y maps 00–68 to 20xx, so 4,087 of 5,369 birth dates parse into the 2000s. Build the
   date manually with 19xx. Birth years 1911–1987.
 - **Running balance (Q8):** `trans_id` is NOT chronological within a day. Ordered by (date, trans_id) only ~50% of rows chain;
