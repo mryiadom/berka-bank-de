@@ -45,8 +45,8 @@ Project #3 Python 25:55. Python section uses a flat Hugging Face copy of the job
   at `~/.local/bin/dbt` (update with `~/.local/bin/dbt system update`; `~/.local/bin` is on PATH via ~/.zshrc, so with the
   venv inactive `dbt` means Fusion), installed by the official **dbt VS Code extension (dbt Labs)**, which uses it for lineage, Preview
   (Cmd+Enter in a .sql file) and formatting. Both parse the project cleanly. `dbt format` / `dbt lint` exist only in 2.0.
-- `.vscode/settings.json`: `dbt.dbtMajorVersion: v1`, `dbt.formatOnSave`, `dbt.lintFixOnSave` (Ricky chose to keep these defaults).
-- `dbt/.sqlfluff`: templater dbt, dialect bigquery, all-lowercase keywords/functions — the style applied on save.
+- `.vscode/settings.json`: `dbt.dbtMajorVersion: v1`, `dbt.formatOnSave`, `dbt.lintFixOnSave` (Ricky chose to keep these defaults), `sqltools.highlightQuery: false` (removes the blue query highlight).
+- `dbt/.sqlfluff`: templater dbt, dialect bigquery, all-lowercase keywords/functions, 2-space indent, max_line_length 60 (Ricky wanted BigQuery-console-like layout; 60 chosen over 40 for readable expressions).
 - Inner dbt folder renamed from `berka_bank/` to `dbt/` (dbt project *name* is still `berka_bank`).
 
 ## Repo layout
