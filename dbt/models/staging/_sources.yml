@@ -1,0 +1,58 @@
+version: 2
+
+sources:
+  - name: berka_raw
+    description: >
+      Raw Berka dataset: real anonymised data from a Czech bank, 1993–1998
+      (PKDD'99 Discovery Challenge). Loaded from the Kaggle CSVs exactly as
+      supplied, with no cleaning. Codes are in Czech and dates are YYMMDD integers.
+    database: berka-bank-de
+    schema: berka_raw
+    tables:
+      - name: account
+        description: >
+          One row per bank account. district_id is the branch location.
+          frequency is the statement frequency (Czech codes). date is the
+          account open date as a YYMMDD integer.
+
+      - name: card
+        description: >
+          One row per credit card issued. Links to an account through disp
+          (disp_id), not directly. type is junior / classic / gold. issued is
+          stored as text.
+
+      - name: client
+        description: >
+          One row per client. district_id is the client's home district.
+          birth_number holds the birth date as YYMMDD, with 50 added to the
+          month for women.
+
+      - name: disp
+        description: >
+          One row per client–account link. Connects clients to accounts.
+          type is OWNER or DISPONENT (someone allowed to use the account).
+          An account can have more than one client.
+
+      - name: district
+        description: >
+          One row per district (77 rows) with demographic and economic data.
+          Columns are unnamed (A1–A16). See docs/berka_reference.md.
+          A12 and A15 are stored as text because missing values are written as '?'.
+
+      - name: loan
+        description: >
+          One row per loan. status: A = finished OK, B = finished defaulted,
+          C = running OK, D = running in debt. date is the loan start date
+          as a YYMMDD integer.
+
+      - name: permanent_order
+        description: >
+          One row per standing order (regular payment out of an account).
+          Called "order" in the original data; renamed because ORDER is a
+          reserved word in SQL. k_symbol is the payment purpose (Czech codes).
+
+      - name: trans
+        description: >
+          One row per transaction (~1.06 million). type is PRIJEM (credit) or
+          VYDAJ (withdrawal). balance is the account balance after the
+          transaction. date is a YYMMDD integer.

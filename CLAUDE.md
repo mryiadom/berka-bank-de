@@ -22,7 +22,7 @@ Ricky does **not** run Luke's queries or use Luke's `data_jobs` data. He watches
 applies them to Berka. There is no answer key, so Claude should help him verify results (row counts, reconciliations, dbt tests).
 1. Watch Luke's lesson for the concept (e.g. JOINs, CTEs, window functions, MERGE).
 2. Apply it to a Berka business question from `docs/berka_reference.md` (see "Questions to answer" and the per-chapter map).
-   Scratch SQL goes in `berka_bank/analyses/` (e.g. `analyses/ch1_basics.sql`); dbt compiles analyses/ but never builds them.
+   Scratch SQL goes in `dbt/analyses/` (e.g. `analyses/ch1_basics.sql`); dbt compiles analyses/ but never builds them.
 3. From Luke's Chapter 2 (~6:57) onward, real work goes into dbt models.
 4. Luke uses **no dbt** — he hand-writes CREATE TABLE / MERGE INTO. Ricky builds the same ideas in dbt; Claude should explain
    what each dbt feature automates compared with Luke's hand-written version.
@@ -41,12 +41,18 @@ Project #3 Python 25:55. Python section uses a flat Hugging Face copy of the job
   Also contains an unrelated `payments_recon` profile — leave it.
 - `macros/generate_schema_name.sql` overrides dbt so `+schema` names are used as-is (no `berka_staging_` prefix).
 - Git initialised at outer folder, pushed to GitHub. No licence yet (MIT planned later via GitHub UI).
+- **Two dbt engines installed.** dbt Core 1.x in `.venv` (`dbt` when the venv is active) and the dbt Fusion engine 2.0
+  at `~/.local/bin/dbt`, installed by the official **dbt VS Code extension (dbt Labs)**, which uses it for lineage, Preview
+  (Cmd+Enter in a .sql file) and formatting. Both parse the project cleanly. `dbt format` / `dbt lint` exist only in 2.0.
+- `.vscode/settings.json`: `dbt.dbtMajorVersion: v1` (hides some diagnostics), `dbt.formatOnSave`, `dbt.lintFixOnSave`.
+- `dbt/.sqlfluff`: templater dbt, dialect bigquery, all-lowercase keywords/functions — the style applied on save.
+- Inner dbt folder renamed from `berka_bank/` to `dbt/` (dbt project *name* is still `berka_bank`).
 
 ## Repo layout
 ```
-berka_bank/            <- repo root (venv, requirements.txt, .gitignore, CLAUDE.md, docs/)
-└── berka_bank/        <- dbt project (run dbt commands from here)
-    ├── models/staging/   views    -> dataset berka_staging
+berka_bank/            <- repo root (venv, requirements.txt, .gitignore, CLAUDE.md, docs/, future Python)
+└── dbt/               <- dbt project (run dbt commands from here)
+    ├── models/staging/   views    -> dataset berka_staging (_sources.yml lives here)
     ├── models/core/      tables   -> dataset berka_core
     ├── models/marts/     tables   -> dataset berka_marts
     ├── seeds/            code translations -> berka_staging
@@ -68,13 +74,14 @@ cluster by account_id. Raw layer stays exactly as loaded; all cleaning/renaming 
 
 ## Status / next step
 - Setup complete. **Next: watch Luke's SQL Ch1 (1:06 Setup & Basics)** and answer exploration questions Q1–Q3 in `analyses/`.
-- First dbt work (around Luke's Ch2): `models/staging/_sources.yml` pointing at `berka_raw`, then `stg_berka__district`.
+- Done: `models/staging/_sources.yml` declares all 8 `berka_raw` tables with source and table-level descriptions (grain + raw quirks).
+- First model (around Luke's Ch2): `stg_berka__district`. Hold off on staging models until then.
 - Open learning questions posed to Ricky (unanswered): why keep raw untouched; seeds vs CASE WHEN for translations;
   why a bridge table beats a list column; could a MERGE'd mart be an external table.
 
 ## Gotchas
 - `order` is a reserved word → `permanent_order`.
 - Dates are YYMMDD integers; `client.birth_number` encodes gender (women: month + 50).
-- `district` columns are A1–A16; A12/A15 may load as STRING due to a '?' placeholder — check.
+- `district` columns are A1–A16; A12/A15 **did** load as STRING (confirmed) due to a '?' placeholder — cast in staging.
 - Loan analysis: only use transactions dated before `loan.date` (avoid leakage).
 - BigQuery dataset names: underscores only. Keep bucket and datasets in the same region.
