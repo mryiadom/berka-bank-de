@@ -1,6 +1,6 @@
 # CLAUDE.md — berka-bank-de
 
-Context for Claude Code. Read this first, then `docs/berka_reference.md` for dataset details.
+Context for Claude Code. Read this first, then @docs/project_instructions.md (how to work with Ronald, roadmap schedule) and `docs/berka_reference.md` for dataset details.
 
 ## What this project is
 Ricky's GCP data engineering portfolio project, built on the **Berka Czech bank dataset** (PKDD'99, real anonymised 1990s bank data) on **GCP + dbt**.
