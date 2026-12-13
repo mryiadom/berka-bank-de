@@ -21,7 +21,7 @@ At the start of each chat, open it and read only the stage I'm currently on (plu
 - GCP project berka-bank-de, region europe-west2. Bucket berka-bank-de-raw holds the 8 Berka CSVs. BigQuery dataset berka_raw has the 8 raw tables loaded and verified.
 - dbt Core (in .venv) plus the dbt VS Code extension. Staging models are done for all 8 tables (stg_berka__*, views in berka_staging), and sources are documented in _sources.yml.
 - dbt tests on staging, the core layer and marts are a head start: do them when the roadmap reaches the dbt stage, not before.
-- I still need Stages 1 to 3 properly (Git, Docker, a Postgres source, SQL practice, Python).
+- Stage 1 is done (13 Dec 2026). Stages 2 and 3 are next (Docker, a Postgres source, SQL practice, Python).
 
 ## Repos
 - berka-bank-de: Projects 1 and 3 (batch pipeline, production-style platform). Local folder: ~/berka_bank (do not rename it). The dbt project lives in dbt/ and counts as the roadmap's transformations/.
@@ -53,19 +53,20 @@ The dates in the roadmap doc win if they differ from these.
 
 | Weeks | Dates | Stage |
 |---|---|---|
-| 1–2 | Mon 7 Dec 2026 – 20 Dec 2026 | Stage 1 |
+| 1 | Mon 7 Dec 2026 – 13 Dec 2026 | Stage 1 (finished early) |
+| 2 | 14 Dec 2026 – 20 Dec 2026 | Stage 2 (first week) |
 | – | 21 Dec 2026 – 3 Jan 2027 | Light fortnight (modelling videos only) |
-| 3–5 | from Mon 4 Jan 2027 | Stage 2 |
-| 6–8 | | Stage 3 |
-| 9–11 | | Stage 4 |
-| 12–14 | | Stage 5 |
-| 15–17 | | Stage 6 |
-| 18–19 | | Stage 7 |
-| 20–21 | | Stage 8 |
-| 22–25 | | Stage 9 |
-| 26–32 | | Stage 10 |
+| 3–4 | 4 Jan 2027 – 17 Jan 2027 | Stage 2 (continued) |
+| 5–7 | 18 Jan – 7 Feb 2027 | Stage 3 |
+| 8–10 | 8 Feb – 28 Feb | Stage 4 |
+| 11–13 | 1 Mar – 21 Mar | Stage 5 |
+| 14–16 | 22 Mar – 11 Apr | Stage 6 |
+| 17–18 | 12 Apr – 25 Apr | Stage 7 |
+| 19–20 | 26 Apr – 9 May | Stage 8 |
+| 21–24 | 10 May – 6 Jun | Stage 9 |
+| 25–31 | 7 Jun – 25 Jul | Stage 10 |
 
-Week 3 starts Mon 4 Jan 2027; each later week starts 7 days after the previous one.
+Moved forward on 13 Dec 2026: Stage 1 finished in one week, so Stage 2 starts 14 Dec. Week 3 starts Mon 4 Jan 2027; each later week starts 7 days after the previous one.
 
 **Weekly routine:** Mon and Wed learn, Tue and Thu build (1.5 h each), Sat 3 h build, Sun 30 min to commit and tick off the doc.
 
