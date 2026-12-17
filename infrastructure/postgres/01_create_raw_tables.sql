@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS raw.district (
+    A1 INTEGER PRIMARY KEY,
+    A2 TEXT,
+    A3 TEXT,
+    A4 INTEGER,
+    A5 INTEGER,
+    A6 INTEGER,
+    A7 INTEGER,
+    A8 INTEGER,
+    A9 INTEGER,
+    A10 FLOAT,
+    A11 INTEGER,
+    A12 TEXT,
+    A13 FLOAT,
+    A14 INTEGER,
+    A15 TEXT,
+    A16 INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS raw.account (
+    account_id INTEGER PRIMARY KEY,
+    district_id INTEGER NOT NULL REFERENCES raw.district (A1),
+    frequency TEXT NOT NULL,
+    date INTEGER NOT NULL
+);
