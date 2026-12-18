@@ -84,7 +84,7 @@ Planned: dbt tests (unique, not_null, relationships, accepted_values on loan sta
 cluster by account_id. Raw layer stays exactly as loaded; all cleaning/renaming happens in staging.
 
 ## Status / next step
-- Setup complete. Follow the roadmap by date: Stage 1 (Fundamentals: Git, Docker, a Postgres source) runs 7-20 Dec 2026, then Stage 2 (SQL), where Luke's SQL chapters and Q1-Q3 in `analyses/` belong.
+- Setup complete. Follow the roadmap by date: Stage 1 (Fundamentals) finished 13 Dec 2026, a week early, so the schedule moved forward. Stage 2 (SQL, Postgres in Docker, Appendix A queries in `sql/`) runs 14-20 Dec 2026, pauses for the light fortnight (21 Dec-3 Jan), then 4-17 Jan 2027. Dates for every stage are in `docs/project_instructions.md`.
 - Done: `models/staging/_sources.yml` declares all 8 `berka_raw` tables with source and table-level descriptions (grain + raw quirks).
 - Done (2026-11-30, committed `61f399f`): all 8 staging models (`stg_berka__*.sql`, views in `berka_staging`) are cleaned
   and renamed, using a `source` CTE → `renamed` CTE layout. All build. Ricky wrote most of the cleaning; at his request
