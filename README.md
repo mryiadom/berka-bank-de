@@ -3,13 +3,22 @@
 The Berka dataset is real data from a Czech bank (1993 to 1998): about 5,300 clients, 1 million transactions, plus accounts, loans, cards and districts.
 This repo will become an end-to-end data pipeline that ingests, stores, transforms, serves (dashboards) and monitors that data.
 I'm building it to learn the data engineering lifecycle hands-on.
-## Status: Stage 2, SQL (in progress)
 
-- **Stage 1 (done):** Git, the ingestion script, and the lifecycle diagram.
-- **Stage 2 so far:**
-  - A local Postgres database in Docker (`berka-postgres`, database `berka`, schema `raw`) holds all 8 Berka tables with primary and foreign keys. It plays the bank's source system. The tables are created by `infrastructure/postgres/01_create_raw_tables.sql`.
-  - SQL practice questions Q1 to Q5 are answered in BigQuery against the staging views, one file per question in `sql/`.
-- **Next:** Q6 to Q12 (including an EXPLAIN/index exercise in Postgres), a transaction with ROLLBACK, and a materialised view.
+**Status:** Stage 2 of 10 (SQL). The raw load and dbt staging layer are built. Next: the rest of the SQL practice (Q6–Q12) and connecting the Postgres source to the pipeline.
+
+## What's built
+
+- **Loader:** `ingestion/load_raw.py` uploads the 8 Berka CSVs to Cloud Storage (`berka-bank-de-raw`) and loads them into BigQuery (`berka_raw`).
+- **dbt staging:** 8 models, `stg_berka__<table>` (views in `berka_staging`), with clean names, types and dates.
+- **Postgres source (in progress):** a local Postgres in Docker holds all 8 tables with primary and foreign keys (`infrastructure/postgres/01_create_raw_tables.sql`). It plays the bank's source system. It isn't connected to the pipeline yet.
+- **SQL practice:** Q1–Q5 in `sql/`, answered in BigQuery against the staging views.
+
+## How to run it
+
+```bash
+python ingestion/load_raw.py   # CSVs in data/raw/ → GCS → berka_raw (needs gcloud auth application-default login)
+cd dbt && dbt build                 # builds the staging views in berka_staging
+```
 
 ## How raw data becomes analytics-ready
 
