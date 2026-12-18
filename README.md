@@ -3,7 +3,13 @@
 The Berka dataset is real data from a Czech bank (1993 to 1998): about 5,300 clients, 1 million transactions, plus accounts, loans, cards and districts.
 This repo will become an end-to-end data pipeline that ingests, stores, transforms, serves (dashboards) and monitors that data.
 I'm building it to learn the data engineering lifecycle hands-on.
-status: Stage 1
+## Status: Stage 2, SQL (in progress)
+
+- **Stage 1 (done):** Git, the ingestion script, and the lifecycle diagram.
+- **Stage 2 so far:**
+  - A local Postgres database in Docker (`berka-postgres`, database `berka`, schema `raw`) holds all 8 Berka tables with primary and foreign keys. It plays the bank's source system. The tables are created by `infrastructure/postgres/01_create_raw_tables.sql`.
+  - SQL practice questions Q1 to Q5 are answered in BigQuery against the staging views, one file per question in `sql/`.
+- **Next:** Q6 to Q12 (including an EXPLAIN/index exercise in Postgres), a transaction with ROLLBACK, and a materialised view.
 
 ## How raw data becomes analytics-ready
 
