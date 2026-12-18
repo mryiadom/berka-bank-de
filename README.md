@@ -17,7 +17,7 @@ I'm building it to learn the data engineering lifecycle hands-on.
 
 ```bash
 python ingestion/load_raw.py   # CSVs in data/raw/ → GCS → berka_raw (needs gcloud auth application-default login)
-cd dbt && dbt build                 # builds the staging views in berka_staging
+cd dbt && dbt build            # builds the staging views in berka_staging
 ```
 
 ## How raw data becomes analytics-ready
