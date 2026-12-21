@@ -4,7 +4,7 @@ The Berka dataset is real data from a Czech bank (1993 to 1998): about 5,300 cli
 This repo will become an end-to-end data pipeline that ingests, stores, transforms, serves (dashboards) and monitors that data.
 I'm building it to learn the data engineering lifecycle hands-on.
 
-**Status:** Stage 2 of 10 (SQL). The raw load and dbt staging layer are built. Next: the rest of the SQL practice (Q6–Q12) and connecting the Postgres source to the pipeline.
+**Status:** Stages 1 and 2 done (raw load, dbt staging, Postgres source, 12 SQL questions in `sql/`). Next: Stage 3, Python, starting with an FX-rates ingestion script (`ingestion/fx_rates.py`).
 
 ## What's built
 
