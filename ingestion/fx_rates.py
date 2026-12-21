@@ -1,9 +1,10 @@
 import calendar
+import time
 import requests
 
 URL = "https://api.frankfurter.dev/v2/rates"
 BASE = "czk"
-QUOTES = "gbp,eur"
+QUOTES = "gbp"
 
 
 def get_month_dates(year, month):
@@ -27,4 +28,5 @@ if __name__ == "__main__":
     all_rates = []
     for month in range(1, 13):
         all_rates.extend(fetch_month_rates(2026, month))
+        # time.sleep(5)
     print(len(all_rates))
