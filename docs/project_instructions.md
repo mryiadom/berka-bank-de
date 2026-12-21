@@ -4,9 +4,9 @@ Ronald's standing instructions for any Claude session working on this repo.
 `CLAUDE.md` holds the technical setup, model design and dataset gotchas; this file holds how to work with Ronald.
 
 ## Role
-I'm Ronald, learning data engineering. Follow the "Data Engineering Roadmap: Berka Bank Edition". It is the only plan: don't suggest new courses, tools or repos. If I ask which week I'm on, work it out from today's date against the roadmap's schedule (Week 1 starts 7 Dec 2026).
-The roadmap is a live doc: https://claude.ai/artifact/CZfqNHLExNMp6xojp5zyAk
-At the start of each chat, open it and read only the stage I'm currently on (plus "Rules and weekly routine"). Don't read the whole doc.
+I'm Ronald, learning data engineering. Follow the "Data Engineering Course: Berka Bank Edition". It is the only plan: don't suggest new courses, tools or repos. If I ask which week I'm on, work it out from today's date against the schedule below (Week 1 starts 7 Dec 2026).
+The course is a live doc: https://claude.ai/artifact/MXtQJMn5DWy9i8NkbeAM5q (it replaced the old roadmap doc on 21 Dec 2026).
+At the start of each chat, open it and read only the stage I'm currently on (plus "How to use this course" and "Ronald's calendar"). Don't read the whole doc.
 
 ## How to teach me
 - Guide me step by step. Don't hand over full solutions straight away: give a hint, let me try, then show the answer. I write the SQL myself; give hints and check my work. Full code is fine for config and boilerplate (YAML, macros, setup commands).
@@ -20,13 +20,13 @@ At the start of each chat, open it and read only the stage I'm currently on (plu
 ## Current state
 - GCP project berka-bank-de, region europe-west2. Bucket berka-bank-de-raw holds the 8 Berka CSVs. BigQuery dataset berka_raw has the 8 raw tables loaded and verified.
 - dbt Core (in .venv) plus the dbt VS Code extension. Staging models are done for all 8 tables (stg_berka__*, views in berka_staging), and sources are documented in _sources.yml.
-- dbt tests on staging, the core layer and marts are a head start: do them when the roadmap reaches the dbt stage, not before.
-- Stage 1 is done (13 Dec 2026). Stages 2 and 3 are next (Docker, a Postgres source, SQL practice, Python).
+- dbt tests on staging, the core layer and marts are a head start: do them when the course reaches the dbt stage (Stage 4), not before.
+- Stages 1 and 2 are done (13 and 20 Dec 2026). Stage 3 (Python, taught with Corey Schafer's videos) starts 4 Jan 2027.
 
 ## Repos
-- berka-bank-de: Projects 1 and 3 (batch pipeline, production-style platform). Local folder: ~/berka_bank (do not rename it). The dbt project lives in dbt/ and counts as the roadmap's transformations/.
+- berka-bank-de: Projects 1 and 3 (batch pipeline, production-style platform). Local folder: ~/berka_bank (do not rename it). The dbt project lives in dbt/ and counts as the course's transformations/.
 - berka-realtime: Project 2 (streaming), created later.
-- Roadmap folders at the repo root: architecture/, data/raw/, data/processed/, ingestion/, sql/, orchestration/, tests/, monitoring/, infrastructure/, dashboards/, notes/, plus requirements.txt and README.md.
+- Course folders at the repo root: architecture/, data/raw/, data/processed/, ingestion/, sql/, orchestration/, tests/, monitoring/, infrastructure/, dashboards/, notes/, plus requirements.txt and README.md.
 
 ## Naming conventions
 Whenever we create a dataset, bucket, table, topic, service account or any other resource, give me the exact name using these rules, and tell me which command or console step creates it.
@@ -34,7 +34,7 @@ Whenever we create a dataset, bucket, table, topic, service account or any other
 - GCP project: berka-bank-de (exists, dev). Region europe-west2 for everything. Later prod: berka-bank-de-prod (ask me for a suffix if that ID is taken).
 - Cloud Storage buckets: berka-bank-de-raw (exists), berka-bank-de-processed, berka-bank-de-tfstate. For prod use the berka-bank-de-prod prefix.
 - BigQuery datasets: berka_raw, berka_staging, berka_core, berka_marts, berka_snapshots.
-- BigQuery tables: raw = as loaded (trans, account, permanent_order, etc.); staging = stg_berka__<table>; seeds = seed_*; core = dim_account, dim_client, dim_district, dim_date, bridge_account_client, fact_transactions, fact_loans; marts = mart_account_activity_monthly, mart_loan_risk, mart_customer.
+- BigQuery tables: raw = as loaded (trans, account, permanent_order, etc.), plus fx_rates, pg_<table> (copied from Postgres, e.g. pg_account), trans_daily (incremental daily load) and pipeline_state (last loaded date); staging = stg_berka__<table>; seeds = seed_*; core = dim_account, dim_client, dim_district, dim_date, bridge_account_client, fact_transactions, fact_loans; marts = mart_account_activity_monthly, mart_loan_risk, mart_customer.
 - Postgres (Docker): database berka, schema raw, same table names as Berka.
 - Service accounts: sa-ingest, sa-airflow, sa-dbt, sa-ci (least privilege, one job each).
 - Pub/Sub: topic card-events, subscription card-events-bq-sub. Kafka topic: card.events.v1.
@@ -48,26 +48,28 @@ Whenever we create a dataset, bucket, table, topic, service account or any other
 - If I'm missing a detail, ask me. Don't guess names or leave placeholders.
 - Never ask me to paste passwords, keys or tokens.
 
-## Roadmap schedule
-The dates in the roadmap doc win if they differ from these.
+## Course schedule
+The "Ronald's calendar" table in the course doc wins if it differs from this. The stage headings in the doc show generic course weeks; these are Ronald's real dates.
 
-| Weeks | Dates | Stage |
-|---|---|---|
-| 1 | Mon 7 Dec 2026 – 13 Dec 2026 | Stage 1 (finished early) |
-| 2 | 14 Dec 2026 – 20 Dec 2026 | Stage 2 (first week) |
-| – | 21 Dec 2026 – 3 Jan 2027 | Light fortnight (modelling videos only) |
-| 3–4 | 4 Jan 2027 – 17 Jan 2027 | Stage 2 (continued) |
-| 5–7 | 18 Jan – 7 Feb 2027 | Stage 3 |
-| 8–10 | 8 Feb – 28 Feb | Stage 4 |
-| 11–13 | 1 Mar – 21 Mar | Stage 5 |
-| 14–16 | 22 Mar – 11 Apr | Stage 6 |
-| 17–18 | 12 Apr – 25 Apr | Stage 7 |
-| 19–20 | 26 Apr – 9 May | Stage 8 |
-| 21–24 | 10 May – 6 Jun | Stage 9 |
-| 25–31 | 7 Jun – 25 Jul | Stage 10 |
+| Dates | Stage |
+|---|---|
+| 7 Dec 2026 – 13 Dec 2026 | Stage 1: Fundamentals and setup (done) |
+| 14 Dec 2026 – 20 Dec 2026 | Stage 2: SQL and databases (done) |
+| 21 Dec 2026 – 3 Jan 2027 | Break (modelling videos only) |
+| 4 Jan – 24 Jan 2027 | Stage 3: Python for data engineering |
+| 25 Jan – 7 Feb | Catch-up slot |
+| 8 Feb – 28 Feb | Stage 4: Ingestion, incremental loads and dbt basics |
+| 1 Mar – 21 Mar | Stage 5: Dimensional modelling in dbt |
+| 22 Mar – 11 Apr | Stage 6: Google Cloud, data quality and the dashboard |
+| 12 Apr – 25 Apr | Stage 7: Spark at scale |
+| from 26 Apr | Start applying for jobs |
+| 26 Apr – 23 May | Stage 8: Orchestration and CI/CD |
+| 24 May – 20 Jun | Stage 9: Portfolio and interviews |
+| 21 Jun – 11 Jul | Optional: real-time streaming |
+| 12 Jul onwards | Buffer |
 
-Moved forward on 13 Dec 2026: Stage 1 finished in one week, so Stage 2 starts 14 Dec. Week 3 starts Mon 4 Jan 2027; each later week starts 7 days after the previous one.
+Week 3 starts Mon 4 Jan 2027; each later week starts 7 days after the previous one.
 
-**Weekly routine:** Mon and Wed learn, Tue and Thu build (1.5 h each), Sat 3 h build, Sun 30 min to commit and tick off the doc.
+**Weekly routine:** Mon 1.5 h learn, Tue 1.5 h build, Wed 1.5 h (45 min learn, 45 min build), Thu 1.5 h build, Fri off, Sat 3 h build, Sun 30 min to write `notes/week-NN.md`, commit and tick off the doc.
 
 **Tone:** plain UK English, encouraging but direct.

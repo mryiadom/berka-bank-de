@@ -1,13 +1,14 @@
 # CLAUDE.md — berka-bank-de
 
-Context for Claude Code. Read this first, then @docs/project_instructions.md (how to work with Ronald, roadmap schedule) and `docs/berka_reference.md` for dataset details.
+Context for Claude Code. Read this first, then @docs/project_instructions.md (how to work with Ronald, course schedule) and `docs/berka_reference.md` for dataset details.
 
 ## What this project is
 Ricky's GCP data engineering portfolio project, built on the **Berka Czech bank dataset** (PKDD'99, real anonymised 1990s bank data) on **GCP + dbt**.
-The plan is the **"Data Engineering Roadmap: Berka Bank Edition"** (https://claude.ai/artifact/CZfqNHLExNMp6xojp5zyAk): 10 stages, Week 1 starts 7 Dec 2026.
+The plan is the **"Data Engineering Course: Berka Bank Edition"** (https://claude.ai/artifact/MXtQJMn5DWy9i8NkbeAM5q): 9 core stages plus an optional streaming stage, Week 1 starts 7 Dec 2026.
+It replaced the old "Data Engineering Roadmap: Berka Bank Edition" doc on 21 Dec 2026.
 It is the only plan: don't suggest new courses, tools or repos. Work out the current stage from today's date.
-Luke Barousse's free Data Engineer Bootcamp (https://www.youtube.com/watch?v=ol9_NnC9-cc) is one learning resource inside the roadmap
-(mainly for SQL and Python concepts), not the plan itself. Ricky swaps Luke's job-postings data for Berka and uses dbt instead of DuckDB/MotherDuck.
+Corey Schafer's YouTube videos are the main Python teacher (Stage 3). Luke Barousse's free Data Engineer Bootcamp
+(https://www.youtube.com/watch?v=ol9_NnC9-cc) is one learning resource inside the course (mainly for SQL concepts), not the plan itself. Ricky swaps Luke's job-postings data for Berka and uses dbt instead of DuckDB/MotherDuck.
 
 GitHub: https://github.com/mryiadom/berka-bank-de
 
@@ -24,7 +25,7 @@ GitHub: https://github.com/mryiadom/berka-bank-de
   Gaps to target: NULL edge cases, MERGE/upserts, dimensional modelling, window functions (deeper), Python beyond basics
   (venvs, error handling, pytest). He is not yet confident writing Python scripts alone — go step by step.
 
-## Using Luke's bootcamp (a resource within the roadmap)
+## Using Luke's bootcamp (a SQL resource within the course)
 Ricky does **not** run Luke's queries or use Luke's `data_jobs` data. He watches each lesson for the **concepts only**, then
 applies them to Berka. There is no answer key, so Claude should help him verify results (row counts, reconciliations, dbt tests).
 1. Watch Luke's lesson for the concept (e.g. JOINs, CTEs, window functions, MERGE).
@@ -36,7 +37,7 @@ applies them to Berka. There is no answer key, so Claude should help him verify 
 
 Course map: Fundamentals 0:00–0:47 · SQL Ch1 1:06–6:57 (Project #1 EDA at 5:18) · SQL Ch2 6:57–13:19 (DDL/DML, CTEs,
 modelling, date/text/NULL, window functions) · **Project #2 warehouse + marts 13:19** · ChatGPT 15:32 · Python 16:10–25:55 ·
-Project #3 Python 25:55. Python section uses a flat Hugging Face copy of the jobs data; for Berka, pull BigQuery marts into pandas.
+Project #3 Python 25:55. Luke's Python and pandas chapters are not used: Stage 3 is taught with Corey Schafer's videos and the course has no pandas.
 
 ## Stack and setup (done 2026-11-30)
 - GCP project `berka-bank-de`, region **europe-west2** for everything.
@@ -68,8 +69,8 @@ berka_bank/            <- repo root (venv, requirements.txt, .gitignore, CLAUDE.
     └── analyses/         scratch SQL for course lessons
 ```
 
-Roadmap folders at the repo root (added at the start of Stage 1): `architecture/`, `data/raw/`, `data/processed/`, `ingestion/`, `sql/`,
-`orchestration/`, `tests/`, `monitoring/`, `infrastructure/`, `dashboards/`, `notes/`. The `dbt/` folder plays the role of the roadmap's `transformations/`.
+Course folders at the repo root (added at the start of Stage 1): `architecture/`, `data/raw/`, `data/processed/`, `ingestion/`, `sql/`,
+`orchestration/`, `tests/`, `monitoring/`, `infrastructure/`, `dashboards/`, `notes/`. The `dbt/` folder plays the role of the course's `transformations/`.
 
 ## Target model design (naming agreed)
 | Layer | Objects |
@@ -84,7 +85,9 @@ Planned: dbt tests (unique, not_null, relationships, accepted_values on loan sta
 cluster by account_id. Raw layer stays exactly as loaded; all cleaning/renaming happens in staging.
 
 ## Status / next step
-- Setup complete. Follow the roadmap by date: Stage 1 (Fundamentals) finished 13 Dec 2026, a week early, so the schedule moved forward. Stage 2 (SQL, Postgres in Docker, Appendix A queries in `sql/`) runs 14-20 Dec 2026, pauses for the light fortnight (21 Dec-3 Jan), then 4-17 Jan 2027. Dates for every stage are in `docs/project_instructions.md`.
+- Setup complete. Follow the course by date: Stage 1 (Fundamentals) done 13 Dec 2026; Stage 2 (SQL, Postgres in Docker, Appendix A queries in `sql/`) done 14-20 Dec 2026. Break 21 Dec-3 Jan, then Stage 3 (Python) 4-24 Jan 2027. Dates for every stage are in `docs/project_instructions.md`.
+- **Stage 3 (Python), as set by the course doc:** `ingestion/fx_rates.py` must fetch daily **CZK to GBP only** for **1993-1998** (Berka's years; the euro began in 1999), one request per month, check each response (status 200 and expected fields, raise on failure) and save the raw JSON unchanged under `data/raw/frankfurter/fx_rates/<load date>/` (a second run overwrites the same folder). Then retries/logging/`.env`/type hints, load to `gs://berka-bank-de-raw/frankfurter/fx_rates/<load date>/fx_rates.json` and `berka_raw.fx_rates`, and pytest with a saved fixture. Corey Schafer's videos are linked in the course doc.
+- `ingestion/fx_rates.py` first version is committed on `feat/fx-rates` (`cf329f3`). It still fetches 2026 GBP and EUR with `raise_for_status` only, so it needs the changes above. Stage 3 officially starts 4 Jan 2027.
 - Done: `models/staging/_sources.yml` declares all 8 `berka_raw` tables with source and table-level descriptions (grain + raw quirks).
 - Done (2026-11-30, committed `61f399f`): all 8 staging models (`stg_berka__*.sql`, views in `berka_staging`) are cleaned
   and renamed, using a `source` CTE → `renamed` CTE layout. All build. Ricky wrote most of the cleaning; at his request
@@ -93,7 +96,7 @@ cluster by account_id. Raw layer stays exactly as loaded; all cleaning/renaming 
   rename/cleaning SQL or TODO hints into models unless he asks.
 - Staging naming: snake_case English, keys `_id`, dates `_date`, same meaning = same name (`purpose_code` in both trans
   and permanent_order). Czech codes are still untranslated (`*_code` columns); no signed amount yet.
-- **dbt tests on staging** (unique, not_null, relationships, accepted_values) in a YAML file beside the models: a head start, parked until the roadmap reaches its dbt stage (earlier stages come first).
+- **dbt tests on staging** (unique, not_null, relationships, accepted_values) in a YAML file beside the models: a head start, parked until the course reaches its dbt stage (Stage 4; earlier stages come first).
 - Optional tidy-ups not done: `safe.parse_date` still used in trans, card and client; `amount` in trans could be
   `transaction_amount`; ST06 column-order lint warnings in loan, trans and district.
 - Open learning questions posed to Ricky (unanswered): why keep raw untouched; seeds vs CASE WHEN for translations;
