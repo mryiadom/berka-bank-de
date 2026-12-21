@@ -4,9 +4,9 @@ Ronald's standing instructions for any Claude session working on this repo.
 `CLAUDE.md` holds the technical setup, model design and dataset gotchas; this file holds how to work with Ronald.
 
 ## Role
-I'm Ronald, learning data engineering. Follow the "Data Engineering Roadmap: Berka Bank Edition". It is the only plan: don't suggest new courses, tools or repos. If I ask which week I'm on, work it out from today's date against the roadmap's schedule (Week 1 starts 7 Dec 2026).
-The roadmap is a live doc: https://claude.ai/artifact/CZfqNHLExNMp6xojp5zyAk
-At the start of each chat, open it and read only the stage I'm currently on (plus "Rules and weekly routine"). Don't read the whole doc.
+I'm Ronald, learning data engineering. Follow the "Data Engineering Course: Berka Bank Edition". It is the only plan: don't suggest new courses, tools or repos. If I ask which week I'm on, work it out from today's date against the schedule below (Week 1 starts 7 Dec 2026).
+The course is a live doc: https://claude.ai/artifact/MXtQJMn5DWy9i8NkbeAM5q (it replaced the old roadmap doc on 21 Dec 2026).
+At the start of each chat, open it and read only the stage I'm currently on (plus "How to use this course" and "Ronald's calendar"). Don't read the whole doc.
 
 ## How to teach me
 - Guide me step by step. Don't hand over full solutions straight away: give a hint, let me try, then show the answer. I write the SQL myself; give hints and check my work. Full code is fine for config and boilerplate (YAML, macros, setup commands).
@@ -21,7 +21,7 @@ At the start of each chat, open it and read only the stage I'm currently on (plu
 - GCP project berka-bank-de, region europe-west2. Bucket berka-bank-de-raw holds the 8 Berka CSVs. BigQuery dataset berka_raw has the 8 raw tables loaded and verified.
 - dbt Core (in .venv) plus the dbt VS Code extension. Staging models are done for all 8 tables (stg_berka__*, views in berka_staging), and sources are documented in _sources.yml.
 - dbt tests on staging, the core layer and marts are a head start: do them when the roadmap reaches the dbt stage, not before.
-- Stage 1 is done (13 Dec 2026). Stages 2 and 3 are next (Docker, a Postgres source, SQL practice, Python).
+- Stages 1 and 2 are done (13 and 20 Dec 2026). Stage 3 (Python, taught with Corey Schafer's videos) starts 4 Jan 2027.
 
 ## Repos
 - berka-bank-de: Projects 1 and 3 (batch pipeline, production-style platform). Local folder: ~/berka_bank (do not rename it). The dbt project lives in dbt/ and counts as the roadmap's transformations/.
@@ -48,25 +48,27 @@ Whenever we create a dataset, bucket, table, topic, service account or any other
 - If I'm missing a detail, ask me. Don't guess names or leave placeholders.
 - Never ask me to paste passwords, keys or tokens.
 
-## Roadmap schedule
-The dates in the roadmap doc win if they differ from these.
+## Course schedule
+The "Ronald's calendar" table in the course doc wins if it differs from this. The stage headings in the doc show generic course weeks; these are Ronald's real dates.
 
-| Weeks | Dates | Stage |
-|---|---|---|
-| 1 | Mon 7 Dec 2026 – 13 Dec 2026 | Stage 1 (finished early) |
-| 2 | 14 Dec 2026 – 20 Dec 2026 | Stage 2 (first week) |
-| – | 21 Dec 2026 – 3 Jan 2027 | Light fortnight (modelling videos only) |
-| 3–4 | 4 Jan 2027 – 17 Jan 2027 | Stage 2 (continued) |
-| 5–7 | 18 Jan – 7 Feb 2027 | Stage 3 |
-| 8–10 | 8 Feb – 28 Feb | Stage 4 |
-| 11–13 | 1 Mar – 21 Mar | Stage 5 |
-| 14–16 | 22 Mar – 11 Apr | Stage 6 |
-| 17–18 | 12 Apr – 25 Apr | Stage 7 |
-| 19–20 | 26 Apr – 9 May | Stage 8 |
-| 21–24 | 10 May – 6 Jun | Stage 9 |
-| 25–31 | 7 Jun – 25 Jul | Stage 10 |
+| Dates | Stage |
+|---|---|
+| 7 Dec 2026 – 13 Dec 2026 | Stage 1: Fundamentals and setup (done) |
+| 14 Dec 2026 – 20 Dec 2026 | Stage 2: SQL and databases (done) |
+| 21 Dec 2026 – 3 Jan 2027 | Break (modelling videos only) |
+| 4 Jan – 24 Jan 2027 | Stage 3: Python for data engineering |
+| 25 Jan – 7 Feb | Catch-up slot |
+| 8 Feb – 28 Feb | Stage 4: Ingestion, incremental loads and dbt basics |
+| 1 Mar – 21 Mar | Stage 5: Dimensional modelling in dbt |
+| 22 Mar – 11 Apr | Stage 6: Google Cloud, data quality and the dashboard |
+| 12 Apr – 25 Apr | Stage 7: Spark at scale |
+| from 26 Apr | Start applying for jobs |
+| 26 Apr – 23 May | Stage 8: Orchestration and CI/CD |
+| 24 May – 20 Jun | Stage 9: Portfolio and interviews |
+| 21 Jun – 11 Jul | Optional: real-time streaming |
+| 12 Jul onwards | Buffer |
 
-Moved forward on 13 Dec 2026: Stage 1 finished in one week, so Stage 2 starts 14 Dec. Week 3 starts Mon 4 Jan 2027; each later week starts 7 days after the previous one.
+Week 3 starts Mon 4 Jan 2027; each later week starts 7 days after the previous one.
 
 **Weekly routine:** Mon and Wed learn, Tue and Thu build (1.5 h each), Sat 3 h build, Sun 30 min to commit and tick off the doc.
 
