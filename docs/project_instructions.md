@@ -20,13 +20,13 @@ At the start of each chat, open it and read only the stage I'm currently on (plu
 ## Current state
 - GCP project berka-bank-de, region europe-west2. Bucket berka-bank-de-raw holds the 8 Berka CSVs. BigQuery dataset berka_raw has the 8 raw tables loaded and verified.
 - dbt Core (in .venv) plus the dbt VS Code extension. Staging models are done for all 8 tables (stg_berka__*, views in berka_staging), and sources are documented in _sources.yml.
-- dbt tests on staging, the core layer and marts are a head start: do them when the roadmap reaches the dbt stage, not before.
+- dbt tests on staging, the core layer and marts are a head start: do them when the course reaches the dbt stage (Stage 4), not before.
 - Stages 1 and 2 are done (13 and 20 Dec 2026). Stage 3 (Python, taught with Corey Schafer's videos) starts 4 Jan 2027.
 
 ## Repos
-- berka-bank-de: Projects 1 and 3 (batch pipeline, production-style platform). Local folder: ~/berka_bank (do not rename it). The dbt project lives in dbt/ and counts as the roadmap's transformations/.
+- berka-bank-de: Projects 1 and 3 (batch pipeline, production-style platform). Local folder: ~/berka_bank (do not rename it). The dbt project lives in dbt/ and counts as the course's transformations/.
 - berka-realtime: Project 2 (streaming), created later.
-- Roadmap folders at the repo root: architecture/, data/raw/, data/processed/, ingestion/, sql/, orchestration/, tests/, monitoring/, infrastructure/, dashboards/, notes/, plus requirements.txt and README.md.
+- Course folders at the repo root: architecture/, data/raw/, data/processed/, ingestion/, sql/, orchestration/, tests/, monitoring/, infrastructure/, dashboards/, notes/, plus requirements.txt and README.md.
 
 ## Naming conventions
 Whenever we create a dataset, bucket, table, topic, service account or any other resource, give me the exact name using these rules, and tell me which command or console step creates it.
@@ -70,6 +70,6 @@ The "Ronald's calendar" table in the course doc wins if it differs from this. Th
 
 Week 3 starts Mon 4 Jan 2027; each later week starts 7 days after the previous one.
 
-**Weekly routine:** Mon and Wed learn, Tue and Thu build (1.5 h each), Sat 3 h build, Sun 30 min to commit and tick off the doc.
+**Weekly routine:** Mon 1.5 h learn, Tue 1.5 h build, Wed 1.5 h (45 min learn, 45 min build), Thu 1.5 h build, Fri off, Sat 3 h build, Sun 30 min to write `notes/week-NN.md`, commit and tick off the doc.
 
 **Tone:** plain UK English, encouraging but direct.
