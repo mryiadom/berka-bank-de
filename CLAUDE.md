@@ -4,10 +4,11 @@ Context for Claude Code. Read this first, then @docs/project_instructions.md (ho
 
 ## What this project is
 Ricky's GCP data engineering portfolio project, built on the **Berka Czech bank dataset** (PKDD'99, real anonymised 1990s bank data) on **GCP + dbt**.
-The plan is the **"Data Engineering Roadmap: Berka Bank Edition"** (https://claude.ai/artifact/CZfqNHLExNMp6xojp5zyAk): 10 stages, Week 1 starts 7 Dec 2026.
+The plan is the **"Data Engineering Course: Berka Bank Edition"** (https://claude.ai/artifact/MXtQJMn5DWy9i8NkbeAM5q): 9 core stages plus an optional streaming stage, Week 1 starts 7 Dec 2026.
+It replaced the old "Data Engineering Roadmap: Berka Bank Edition" doc on 21 Dec 2026.
 It is the only plan: don't suggest new courses, tools or repos. Work out the current stage from today's date.
-Luke Barousse's free Data Engineer Bootcamp (https://www.youtube.com/watch?v=ol9_NnC9-cc) is one learning resource inside the roadmap
-(mainly for SQL and Python concepts), not the plan itself. Ricky swaps Luke's job-postings data for Berka and uses dbt instead of DuckDB/MotherDuck.
+Corey Schafer's YouTube videos are the main Python teacher (Stage 3). Luke Barousse's free Data Engineer Bootcamp
+(https://www.youtube.com/watch?v=ol9_NnC9-cc) is one learning resource inside the course (mainly for SQL concepts), not the plan itself. Ricky swaps Luke's job-postings data for Berka and uses dbt instead of DuckDB/MotherDuck.
 
 GitHub: https://github.com/mryiadom/berka-bank-de
 
@@ -84,7 +85,7 @@ Planned: dbt tests (unique, not_null, relationships, accepted_values on loan sta
 cluster by account_id. Raw layer stays exactly as loaded; all cleaning/renaming happens in staging.
 
 ## Status / next step
-- Setup complete. Follow the roadmap by date: Stage 1 (Fundamentals) finished 13 Dec 2026, a week early, so the schedule moved forward. Stage 2 (SQL, Postgres in Docker, Appendix A queries in `sql/`) runs 14-20 Dec 2026, pauses for the light fortnight (21 Dec-3 Jan), then 4-17 Jan 2027. Dates for every stage are in `docs/project_instructions.md`.
+- Setup complete. Follow the course by date: Stage 1 (Fundamentals) done 13 Dec 2026; Stage 2 (SQL, Postgres in Docker, Appendix A queries in `sql/`) done 14-20 Dec 2026. Break 21 Dec-3 Jan, then Stage 3 (Python) 4-24 Jan 2027. Dates for every stage are in `docs/project_instructions.md`.
 - Done: `models/staging/_sources.yml` declares all 8 `berka_raw` tables with source and table-level descriptions (grain + raw quirks).
 - Done (2026-11-30, committed `61f399f`): all 8 staging models (`stg_berka__*.sql`, views in `berka_staging`) are cleaned
   and renamed, using a `source` CTE → `renamed` CTE layout. All build. Ricky wrote most of the cleaning; at his request
