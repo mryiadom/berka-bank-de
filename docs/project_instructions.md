@@ -34,7 +34,7 @@ Whenever we create a dataset, bucket, table, topic, service account or any other
 - GCP project: berka-bank-de (exists, dev). Region europe-west2 for everything. Later prod: berka-bank-de-prod (ask me for a suffix if that ID is taken).
 - Cloud Storage buckets: berka-bank-de-raw (exists), berka-bank-de-processed, berka-bank-de-tfstate. For prod use the berka-bank-de-prod prefix.
 - BigQuery datasets: berka_raw, berka_staging, berka_core, berka_marts, berka_snapshots.
-- BigQuery tables: raw = as loaded (trans, account, permanent_order, etc.); staging = stg_berka__<table>; seeds = seed_*; core = dim_account, dim_client, dim_district, dim_date, bridge_account_client, fact_transactions, fact_loans; marts = mart_account_activity_monthly, mart_loan_risk, mart_customer.
+- BigQuery tables: raw = as loaded (trans, account, permanent_order, etc.), plus fx_rates, pg_<table> (copied from Postgres, e.g. pg_account), trans_daily (incremental daily load) and pipeline_state (last loaded date); staging = stg_berka__<table>; seeds = seed_*; core = dim_account, dim_client, dim_district, dim_date, bridge_account_client, fact_transactions, fact_loans; marts = mart_account_activity_monthly, mart_loan_risk, mart_customer.
 - Postgres (Docker): database berka, schema raw, same table names as Berka.
 - Service accounts: sa-ingest, sa-airflow, sa-dbt, sa-ci (least privilege, one job each).
 - Pub/Sub: topic card-events, subscription card-events-bq-sub. Kafka topic: card.events.v1.
