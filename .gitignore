@@ -12,3 +12,4 @@ data/processed/*
 # local study material, not part of the project
 docs/roadmap.md
 docs/berka_roadmap_stage_guide.pdf
+__pycache__/
