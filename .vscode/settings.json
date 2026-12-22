@@ -1,7 +1,4 @@
 {
-    "dbt.dbtMajorVersion": "v1",
-    "dbt.formatOnSave": true,
-    "dbt.lintFixOnSave": true,
     "sqltools.highlightQuery": false,
     "editor.inlineSuggest.enabled": false,
     "code-runner.executorMap": { "python": "$pythonPath -u $fullFileName" }
