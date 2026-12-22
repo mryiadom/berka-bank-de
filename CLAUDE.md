@@ -43,17 +43,17 @@ Project #3 Python 25:55. Luke's Python and pandas chapters are not used: Stage 3
 - GCP project `berka-bank-de`, region **europe-west2** for everything.
 - GCS bucket `berka-bank-de-raw` holds the 8 Kaggle CSVs (semicolon-delimited).
 - BigQuery `berka_raw`: 8 **native** tables loaded, row counts verified.
-- dbt Core 1.12.7 + dbt-bigquery 1.12.4 in `.venv` (outer folder). Was accidentally on beta 1.13.0b1; pinned to stable 2026-11-30.
-  `requirements.txt` from pip freeze. Activate: `source .venv/bin/activate` (Anaconda `(base)` also active; `conda deactivate` if conflicts).
+- **dbt v2 (2.0.20, checked 22 Dec 2026)** is the only dbt Ricky uses. It is the standalone program at `~/.local/bin/dbt`
+  (update with `dbt system update`), not a pip package, so it isn't in `.venv` or `requirements.txt`. BigQuery support is built in:
+  don't install `dbt-core` or `dbt-bigquery` (those are v1). `dbt debug` checks passed against `berka-bank-de`.
+- Python venv: `.venv` (outer folder), Python 3.12. Activate: `source .venv/bin/activate` (Anaconda `(base)` also active; `conda deactivate` if conflicts).
 - `~/.dbt/profiles.yml` (outside repo, by design): profile `berka_bank`, oauth, dataset `berka_staging`, location europe-west2.
   Also contains an unrelated `payments_recon` profile — leave it.
 - `macros/generate_schema_name.sql` overrides dbt so `+schema` names are used as-is (no `berka_staging_` prefix).
 - Git initialised at outer folder, pushed to GitHub. No licence yet (MIT planned later via GitHub UI).
-- **Two dbt engines installed.** dbt Core 1.x in `.venv` (`dbt` when the venv is active) and the dbt Fusion engine 2.0.13
-  at `~/.local/bin/dbt` (update with `~/.local/bin/dbt system update`; `~/.local/bin` is on PATH via ~/.zshrc, so with the
-  venv inactive `dbt` means Fusion), installed by the official **dbt VS Code extension (dbt Labs)**, which uses it for lineage, Preview
-  (Cmd+Enter in a .sql file) and formatting. Both parse the project cleanly. `dbt format` / `dbt lint` exist only in 2.0.
-- `.vscode/settings.json`: `dbt.dbtMajorVersion: v1`, `dbt.formatOnSave`, `dbt.lintFixOnSave` (Ricky chose to keep these defaults), `sqltools.highlightQuery: false` (removes the blue query highlight).
+- The official **dbt VS Code extension (dbt Labs)** gives lineage, Preview (Cmd+Enter in a .sql file) and formatting.
+  `dbt format` / `dbt lint` are v2 commands.
+- `.vscode/settings.json`: `sqltools.highlightQuery: false` (removes the blue query highlight). It has no dbt keys; the old `dbt.dbtMajorVersion: v1` was removed on 22 Dec 2026, so don't add it back.
 - `dbt/.sqlfluff`: templater dbt, dialect bigquery, all-lowercase keywords/functions, 2-space indent, max_line_length 60 (Ricky wanted BigQuery-console-like layout; 60 chosen over 40 for readable expressions).
 - Inner dbt folder renamed from `berka_bank/` to `dbt/` (dbt project *name* is still `berka_bank`).
 
@@ -85,7 +85,7 @@ Planned: dbt tests (unique, not_null, relationships, accepted_values on loan sta
 cluster by account_id. Raw layer stays exactly as loaded; all cleaning/renaming happens in staging.
 
 ## Status / next step
-- **dbt project parked (22 Dec 2026):** at Ricky's request the whole `dbt/` folder now lives in `backup/dbt/` (see `backup/README.md`). He is setting up dbt himself while following a YouTube video and wants to write the queries himself. Don't set dbt up, recreate it or move it back until he asks; restoring is `git mv backup/dbt dbt`. On 22 Dec 2026 dbt was also removed from `.venv` and `requirements.txt`, the dbt keys were removed from `.vscode/settings.json`, and the 8 `stg_berka__*` views were dropped from BigQuery (`berka_staging` is now an empty dataset). Ricky reinstalls dbt-core and dbt-bigquery himself. The layout and model notes below describe the parked project.
+- **dbt project parked (22 Dec 2026):** at Ricky's request the whole `dbt/` folder now lives in `backup/dbt/` (see `backup/README.md`). He is setting up dbt himself while following a YouTube video and wants to write the queries himself. Don't set dbt up, recreate it or move it back until he asks; restoring is `git mv backup/dbt dbt`. On 22 Dec 2026 dbt was also removed from `.venv` and `requirements.txt`, the dbt keys were removed from `.vscode/settings.json`, and the 8 `stg_berka__*` views were dropped from BigQuery (`berka_staging` is now an empty dataset). Later that day Ricky moved to dbt v2 (see Stack and setup), so dbt-core and dbt-bigquery are not needed. The parked project was built on v1 and hasn't been run on v2 yet. The layout and model notes below describe the parked project.
 - Setup complete. Follow the course by date: Stage 1 (Fundamentals) done 13 Dec 2026; Stage 2 (SQL, Postgres in Docker, Appendix A queries in `sql/`) done 14-20 Dec 2026. Break 21 Dec-3 Jan, then Stage 3 (Python) 4-24 Jan 2027. Dates for every stage are in `docs/project_instructions.md`.
 - **Stage 3 (Python), as set by the course doc:** `ingestion/fx_rates.py` must fetch daily **CZK to GBP only** for **1993-1998** (Berka's years; the euro began in 1999), one request per month, check each response (status 200 and expected fields, raise on failure) and save the raw JSON unchanged under `data/raw/frankfurter/fx_rates/<load date>/` (a second run overwrites the same folder). Then retries/logging/`.env`/type hints, load to `gs://berka-bank-de-raw/frankfurter/fx_rates/<load date>/fx_rates.json` and `berka_raw.fx_rates`, and pytest with a saved fixture. Corey Schafer's videos are linked in the course doc.
 - `ingestion/fx_rates.py` first version is committed on `feat/fx-rates` (`cf329f3`). It still fetches 2026 GBP and EUR with `raise_for_status` only, so it needs the changes above. Stage 3 officially starts 4 Jan 2027.
