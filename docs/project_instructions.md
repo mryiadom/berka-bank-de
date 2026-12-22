@@ -19,7 +19,7 @@ At the start of each chat, open it and read only the stage I'm currently on (plu
 
 ## Current state
 - GCP project berka-bank-de, region europe-west2. Bucket berka-bank-de-raw holds the 8 Berka CSVs. BigQuery dataset berka_raw has the 8 raw tables loaded and verified.
-- dbt Core (in .venv) plus the dbt VS Code extension. Staging models are done for all 8 tables (stg_berka__*, views in berka_staging), and sources are documented in _sources.yml.
+- dbt v2 (2.0.20, the standalone program at ~/.local/bin/dbt, not in .venv) plus the dbt VS Code extension. Don't install dbt-core or dbt-bigquery; those are v1. The earlier staging models for all 8 tables are parked in backup/dbt/.
 - dbt tests on staging, the core layer and marts are a head start: do them when the course reaches the dbt stage (Stage 4), not before.
 - Stages 1 and 2 are done (13 and 20 Dec 2026). Stage 3 (Python, taught with Corey Schafer's videos) starts 4 Jan 2027.
 

@@ -25,7 +25,7 @@ python ingestion/load_raw.py   # CSVs in data/raw/ → GCS → berka_raw (needs 
 1. **Source:** 8 CSV files of Berka bank data, downloaded from Kaggle.
 2. **Ingestion:** `ingestion/load_raw.py` uploads each file to the `berka-bank-de-raw` bucket, in a folder named by table and load date. It then loads each file from the bucket into a table in BigQuery. It won't overwrite a file already in the bucket, and it replaces each table so rows aren't duplicated.
 3. **Storage:** the bucket keeps the original files as a backup we can reload from. The `berka_raw` dataset holds the same data as tables, with no cleaning.
-4. **Transformation:** dbt cleans and models the data in three layers. Staging fixes column names, types and dates. Core organises it into dimension and fact tables. Marts summarise it to answer business questions. dbt isn't set up yet; it comes in Stage 4.
+4. **Transformation:** dbt cleans and models the data in three layers. Staging fixes column names, types and dates. Core organises it into dimension and fact tables. Marts summarise it to answer business questions. The project uses dbt v2 (2.0.20). The models come in Stage 4.
 5. **Serving:** a Looker Studio dashboard will show the answers as charts (planned).
 6. **Monitoring:** dbt tests will check that the data is correct, for example that keys are unique and not missing (planned).
 
